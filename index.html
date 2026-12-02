@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Risk & Loan Default Predictor</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Ambient Background Animations -->
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-badge"><i class="fa-solid fa-shield-halved"></i> Calibrated ML Risk Engine</div>
+            <h1>Loan Default Risk Predictor</h1>
+            <p>Evaluate borrower profile, credit history, and loan structure to estimate default probability against an optimized decision threshold.</p>
+        </header>
+
+        <main class="form-card">
+            <!-- Quick Test Presets -->
+            <div class="top-bar">
+                <span class="hint-text"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Test Profiles:</span>
+                <div class="preset-buttons">
+                    <button type="button" class="preset-btn safe" data-preset="lowRisk">
+                        <i class="fa-solid fa-circle-check"></i> Low Risk Applicant
+                    </button>
+                    <button type="button" class="preset-btn risky" data-preset="highRisk">
+                        <i class="fa-solid fa-triangle-exclamation"></i> High Risk Applicant
+                    </button>
+                </div>
+            </div>
+
+            <form id="loanForm">
+                <!-- Section 1: Applicant Profile -->
+                <h3 class="section-title"><i class="fa-solid fa-user-tie"></i> Applicant Profile</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="person_age">Age (Years: 18 - 100)</label>
+                        <input type="number" id="person_age" name="person_age" min="18" max="100" step="1" placeholder="e.g. 35" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="person_income">Annual Income (USD $)</label>
+                        <input type="number" id="person_income" name="person_income" min="1" step="1" placeholder="e.g. 65000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="person_home_ownership">Home Ownership Status</label>
+                        <select id="person_home_ownership" name="person_home_ownership" required>
+                            <option value="">Select Ownership</option>
+                            <option value="OWN">OWN</option>
+                            <option value="MORTGAGE">MORTGAGE</option>
+                            <option value="RENT">RENT</option>
+                            <option value="OTHER">OTHER</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="person_emp_length">Employment Experience (Years)</label>
+                        <input type="number" id="person_emp_length" name="person_emp_length" min="0" step="0.1" placeholder="e.g. 5.5" required>
+                    </div>
+                </div>
+
+                <!-- Section 2: Loan Details -->
+                <h3 class="section-title"><i class="fa-solid fa-hand-holding-dollar"></i> Loan Structure</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="loan_intent">Loan Purpose / Intent</label>
+                        <select id="loan_intent" name="loan_intent" required>
+                            <option value="">Select Purpose</option>
+                            <option value="EDUCATION">EDUCATION</option>
+                            <option value="MEDICAL">MEDICAL</option>
+                            <option value="VENTURE">VENTURE</option>
+                            <option value="PERSONAL">PERSONAL</option>
+                            <option value="HOMEIMPROVEMENT">HOMEIMPROVEMENT</option>
+                            <option value="DEBTCONSOLIDATION">DEBTCONSOLIDATION</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loan_grade">Assigned Loan Grade</label>
+                        <select id="loan_grade" name="loan_grade" required>
+                            <option value="">Select Grade</option>
+                            <option value="A">Grade A (Lowest Risk)</option>
+                            <option value="B">Grade B</option>
+                            <option value="C">Grade C</option>
+                            <option value="D">Grade D</option>
+                            <option value="E">Grade E</option>
+                            <option value="F">Grade F</option>
+                            <option value="G">Grade G (Highest Risk)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loan_amnt">Requested Loan Amount ($)</label>
+                        <input type="number" id="loan_amnt" name="loan_amnt" min="1" step="1" placeholder="e.g. 15000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loan_int_rate">Annual Interest Rate (%)</label>
+                        <input type="number" id="loan_int_rate" name="loan_int_rate" min="0.01" step="0.01" placeholder="e.g. 11.25" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="loan_percent_income">Loan-to-Income Ratio (Auto-Calculated)</label>
+                        <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" step="0.01" placeholder="Auto-filled from Loan Amount / Income" required>
+                    </div>
+                </div>
+
+                <!-- Section 3: Credit Bureau History -->
+                <h3 class="section-title"><i class="fa-solid fa-file-invoice-dollar"></i> Credit Bureau History</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cb_person_default_on_file">Historical Default on File?</label>
+                        <select id="cb_person_default_on_file" name="cb_person_default_on_file" required>
+                            <option value="">Select History</option>
+                            <option value="N">No (N) — Clean Record</option>
+                            <option value="Y">Yes (Y) — Previous Default</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cb_person_cred_hist_length">Credit History Length (Years)</label>
+                        <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" min="0" step="1" placeholder="e.g. 8" required>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="buttons">
+                    <button type="submit" class="action-btn predict-btn" id="predictBtn">
+                        <i class="fa-solid fa-calculator"></i> Assess Credit Risk
+                    </button>
+                    <button type="reset" class="action-btn reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </form>
+
+            <!-- Error Alert -->
+            <div class="error-box" id="errorBox"></div>
+
+            <!-- Prediction Result Card -->
+            <div class="result-box" id="resultBox">
+                <div class="verdict-banner" id="verdictBanner">
+                    <div class="verdict-icon" id="verdictIcon"></div>
+                    <div>
+                        <span class="verdict-subtitle">Model Risk Assessment</span>
+                        <h2 class="verdict-title" id="resultTitle">--</h2>
+                    </div>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <span class="metric-label">Default Probability</span>
+                        <span class="metric-value" id="probValue">--%</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Decision Threshold</span>
+                        <span class="metric-value" id="thresholdValue">--%</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Binary Flag</span>
+                        <span class="metric-value" id="predFlag">--</span>
+                    </div>
+                </div>
+
+                <!-- Visual Gauge Bar with Threshold Marker -->
+                <div class="gauge-wrapper">
+                    <div class="gauge-labels">
+                        <span>0% (Safe)</span>
+                        <span id="thresholdLabel">Threshold</span>
+                        <span>100% (Default)</span>
+                    </div>
+                    <div class="gauge-track">
+                        <div class="gauge-fill" id="gaugeFill"></div>
+                        <div class="threshold-marker" id="thresholdMarker" title="Decision Threshold"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Built by <strong>Mohammed Junaid Khan</strong> • Powered by FastAPI & Calibrated ML</p>
+            <div class="social-links">
+                <a href="https://github.com/mohammedjunaidkhan00" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:YOUR-EMAIL@gmail.com" aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
