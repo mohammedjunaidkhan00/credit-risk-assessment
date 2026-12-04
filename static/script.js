@@ -1,5 +1,5 @@
-// const API_URL = "/predict";
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://creditriskassessapi.onrender.com/predict";
+// const API_URL = "http://127.0.0.1:8000/predict";
 
 const form = document.getElementById("loanForm");
 const predictBtn = document.getElementById("predictBtn");
